@@ -20,7 +20,7 @@ const MAST_PARTS = 8
 
 # Each file's identity, as the process first read it, by `mast:` path.
 const MAST_PINNED = Dict{String, NamedTuple}()
-# Each file's S3 URL, by `mast:` path, so that MAST's locator is asked for it once; not a signed one, which expires.
+# Each file's S3 URL, by `mast:` path, so that MAST's locator is asked for it once.
 const MAST_URLS = Dict{String, String}()
 const MAST_PIN_LOCK = ReentrantLock()
 
@@ -50,8 +50,7 @@ function _mast_url(path)
     j = ASDF.YAML.load(body)                # JSON is YAML
     url = j isa AbstractDict ? get(j, "url", nothing) : nothing
     url isa AbstractString || throw(ArgumentError("MAST's locator gave no URL for $name: $(first(body, 300))"))
-    occursin('?', url) || lock(() -> MAST_URLS[path] = url, MAST_PIN_LOCK)
-    return String(url)
+    return lock(() -> MAST_URLS[path] = String(url), MAST_PIN_LOCK)
 end
 
 # The bytes `a:b` (0-based, inclusive; b clipped to the file's end) of the file at `url`, written in place into
