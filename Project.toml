@@ -49,7 +49,7 @@ CrowdPhotParquet2Ext = ["Parquet2", "Tables"]
 
 [compat]
 Adapt = "4"
-ASDF = "2.1.2"
+ASDF = "2.2"
 CFITSIO = "1.6.1"
 Atomix = "1.2"
 ConstructionBase = "1.1"
